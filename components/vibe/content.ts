@@ -81,7 +81,7 @@ export const vibeCopy = {
     metaDescription: 'Public and private sauna, guided winter swimming and other experiences in Helsinki. Book a session or the whole raft.',
     heroEyebrow: 'Floating wood-fired sauna · East Helsinki',
     heroTitleA: 'Sauna, honouring traditions',
-    heroTitleB: 'on a good wind.',
+    heroTitleB: 'in good spirits.',
     heroText: 'Public and private sauna in Helsinki. Guided winter swimming and other experiences.',
     heroCta: 'Book your sauna',
     heroLink: 'Explore the experiences',
