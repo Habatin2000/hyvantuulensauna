@@ -1029,6 +1029,18 @@ html {
   background: linear-gradient(180deg, transparent 60%, rgb(36 56 77 / 28%));
 }
 
+.vibe-inner-hero-image.vibe-inner-hero-image--map {
+  align-self: center;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1664 / 1048;
+  background: var(--vibe-white);
+}
+
+.vibe-inner-hero-image--map img {
+  object-fit: contain;
+}
+
 .vibe-detail {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -1290,6 +1302,19 @@ html {
 
 .vibe-gallery-image:hover img {
   transform: scale(1.035);
+}
+
+.vibe-location-route {
+  max-width: var(--vibe-width);
+  margin: 0 auto;
+  padding: 0 var(--vibe-gutter);
+}
+
+.vibe-location-route img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .vibe-location {
@@ -2068,5 +2093,308 @@ html {
 
   .vibe-closing-summary h2 {
     font-size: 2.55rem;
+  }
+}
+
+
+/* Gift cards */
+.vibe-gift-cards-section {
+  padding: 110px var(--vibe-gutter);
+  background: var(--vibe-linen);
+}
+
+.vibe-gift-cards-heading {
+  max-width: 780px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.vibe-gift-cards-heading h2 {
+  color: var(--vibe-navy);
+  font-size: clamp(2.4rem, 4.5vw, 4.4rem);
+}
+
+.vibe-gift-cards-heading > p:last-child {
+  max-width: 640px;
+  margin: 22px auto 0;
+  color: var(--vibe-muted);
+  line-height: 1.8;
+}
+
+.vibe-gift-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: var(--vibe-width);
+  margin: 0 auto;
+}
+
+.vibe-gift-card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d7e0e6;
+  border-radius: 5px;
+}
+
+.vibe-gift-card-image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #dce5ea;
+}
+
+.vibe-gift-card-image img {
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.vibe-gift-card:hover .vibe-gift-card-image img {
+  transform: scale(1.025);
+}
+
+.vibe-gift-card-image > span {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--vibe-linen);
+  color: var(--vibe-navy);
+  font-family: var(--vibe-font-display), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vibe-gift-card-body {
+  padding: 30px;
+}
+
+.vibe-gift-card-validity {
+  margin: 0 0 12px;
+  color: #9a6b2f;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vibe-gift-card-body h3 {
+  margin: 0;
+  color: var(--vibe-navy);
+  font-family: var(--vibe-font-display), sans-serif;
+  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.vibe-gift-card-body > p:not(.vibe-gift-card-validity) {
+  min-height: 52px;
+  margin: 16px 0 26px;
+  color: var(--vibe-muted);
+  line-height: 1.65;
+}
+
+.vibe-gift-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 22px;
+  border-top: 1px solid #e2e8ec;
+}
+
+.vibe-gift-card-footer strong {
+  color: var(--vibe-navy);
+  font-family: var(--vibe-font-display), sans-serif;
+  font-size: 1.75rem;
+}
+
+.vibe-gift-card-footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--vibe-sand);
+  color: var(--vibe-navy);
+  font-family: var(--vibe-font-display), sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.vibe-gift-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(8 20 32 / 72%);
+}
+
+.vibe-gift-modal {
+  position: relative;
+  width: min(100%, 570px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: 40px;
+  background: var(--vibe-linen);
+  border-radius: 5px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 28%);
+}
+
+.vibe-gift-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--vibe-navy);
+  cursor: pointer;
+}
+
+.vibe-gift-modal h2 {
+  margin: 10px 44px 12px 0;
+  color: var(--vibe-navy);
+  font-size: 2.3rem;
+}
+
+.vibe-gift-modal > p:not(.vibe-eyebrow) {
+  margin: 0 0 28px;
+  color: var(--vibe-muted);
+  line-height: 1.65;
+}
+
+.vibe-gift-modal form,
+.vibe-gift-modal form label {
+  display: flex;
+  flex-direction: column;
+}
+
+.vibe-gift-modal form {
+  gap: 18px;
+}
+
+.vibe-gift-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.vibe-gift-modal form label {
+  gap: 7px;
+  color: var(--vibe-navy);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.vibe-gift-modal form label > span {
+  color: var(--vibe-muted);
+  font-weight: 400;
+}
+
+.vibe-gift-modal input:not([type='checkbox']) {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  background: #fff;
+  border: 1px solid #bccbd5;
+  border-radius: 3px;
+  color: var(--vibe-navy);
+  font: inherit;
+  font-weight: 400;
+}
+
+.vibe-gift-modal input:not([type='checkbox']):focus {
+  outline: 2px solid var(--vibe-lake);
+  outline-offset: 1px;
+}
+
+.vibe-gift-modal .vibe-gift-consent {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.vibe-gift-consent input {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+}
+
+.vibe-gift-error {
+  margin: 0;
+  padding: 12px;
+  background: #fff0ed;
+  border: 1px solid #e4aaa0;
+  color: #8d2f23;
+  font-size: 0.85rem;
+}
+
+.vibe-gift-submit {
+  justify-content: center;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+}
+
+.vibe-gift-submit:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.vibe-gift-spinner {
+  animation: vibe-gift-spin 900ms linear infinite;
+}
+
+@keyframes vibe-gift-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 760px) {
+  .vibe-gift-cards-section {
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+
+  .vibe-gift-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vibe-gift-card-body {
+    padding: 24px;
+  }
+
+  .vibe-gift-card-body > p:not(.vibe-gift-card-validity) {
+    min-height: 0;
+  }
+
+  .vibe-gift-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vibe-gift-modal-backdrop {
+    padding: 12px;
+  }
+
+  .vibe-gift-modal {
+    max-height: calc(100dvh - 24px);
+    padding: 30px 22px;
+  }
+
+  .vibe-gift-form-row {
+    grid-template-columns: 1fr;
   }
 }

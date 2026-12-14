@@ -86,7 +86,7 @@ export default function VibeInnerPage({ data, locale, slug }: { data: VibePageDa
             </a>
           </div>
         </div>
-        <div className="vibe-inner-hero-image">
+        <div className={`vibe-inner-hero-image${slug === 'sijainti' ? ' vibe-inner-hero-image--map' : ''}`}>
           <Image src={data.image} alt={data.imageAlt} fill priority sizes="(max-width: 760px) 100vw, 45vw" />
         </div>
       </section>
@@ -175,6 +175,18 @@ export default function VibeInnerPage({ data, locale, slug }: { data: VibePageDa
             </div>
           ))}
         </section>
+      )}
+
+      {slug === 'sijainti' && (
+        <div className="vibe-location-route">
+          <Image
+            src={data.image}
+            alt={data.imageAlt}
+            width={1664}
+            height={1048}
+            sizes="(max-width: 760px) calc(100vw - 44px), (max-width: 1320px) calc(100vw - 80px), 1240px"
+          />
+        </div>
       )}
 
       {data.mapTitle && (

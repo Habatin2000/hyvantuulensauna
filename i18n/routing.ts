@@ -56,6 +56,12 @@ const pathnames: Record<string, string | { en: string; es: string; fr: string; d
     fr: '/galerie',
     de: '/galerie',
   },
+  '/lahjakortit': {
+    en: '/gift-cards',
+    es: '/tarjetas-regalo',
+    fr: '/cartes-cadeaux',
+    de: '/geschenkkarten',
+  },
   '/kiitos': {
     en: '/thank-you',
     es: '/gracias',

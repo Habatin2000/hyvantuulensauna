@@ -91,6 +91,7 @@ export default function VibeHeader({ locale }: { locale: Locale }) {
     { href: `${home}#elamykset`, fi: 'Elämykset', en: 'Experiences', es: 'Experiencias', fr: 'Expériences', de: 'Erlebnisse' },
     { href: getVibeRoute('julkinen-sauna', locale), fi: 'Yleinen sauna', en: 'Public sauna', es: 'Sauna pública', fr: 'Sauna public', de: 'Öffentliche Sauna' },
     { href: `${getVibeRoute('julkinen-sauna', locale)}#sarjakortit`, fi: 'Sarjakortit', en: 'Sauna cards', es: 'Tarjetas', fr: 'Cartes', de: 'Saunakarten' },
+    { href: getVibeRoute('lahjakortit', locale), fi: 'Lahjakortit', en: 'Gift cards', es: 'Regalos', fr: 'Cadeaux', de: 'Geschenke' },
     { href: getVibeRoute('avanto', locale), fi: 'Yksityinen sauna', en: 'Private sauna', es: 'Sauna privada', fr: 'Sauna privé', de: 'Private Sauna' },
     { href: getVibeRoute('saunalauttaristeilyt', locale), fi: 'Saunalauttaristeilyt', en: 'Sauna boat cruises', es: 'Cruceros', fr: 'Croisières', de: 'Saunafahrten' },
     { href: getVibeRoute('tapahtumat', locale), fi: 'Tapahtumat', en: 'Events', es: 'Eventos', fr: 'Événements', de: 'Events' },

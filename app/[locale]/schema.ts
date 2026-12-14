@@ -57,6 +57,12 @@ const localizedPaths: Record<string, Partial<Record<SchemaLocale, string>>> = {
     fr: '/galerie',
     de: '/galerie',
   },
+  '/lahjakortit': {
+    en: '/gift-cards',
+    es: '/tarjetas-regalo',
+    fr: '/cartes-cadeaux',
+    de: '/geschenkkarten',
+  },
   '/kiitos': {
     en: '/thank-you',
     es: '/gracias',

@@ -1,7 +1,7 @@
 import type { Locale } from './content';
 import type { VibeSlug } from './pages';
 
-type VibeRoute = 'home' | VibeSlug | 'kiitos';
+type VibeRoute = 'home' | VibeSlug | 'kiitos' | 'lahjakortit';
 
 export const vibeRoutes: Record<VibeRoute, Record<Locale, string>> = {
   home: { fi: '/', en: '/en/', es: '/es/', fr: '/fr/', de: '/de/' },
@@ -60,6 +60,13 @@ export const vibeRoutes: Record<VibeRoute, Record<Locale, string>> = {
     es: '/es/galeria/',
     fr: '/fr/galerie/',
     de: '/de/galerie/',
+  },
+  lahjakortit: {
+    fi: '/lahjakortit/',
+    en: '/en/gift-cards/',
+    es: '/es/tarjetas-regalo/',
+    fr: '/fr/cartes-cadeaux/',
+    de: '/de/geschenkkarten/',
   },
   kiitos: {
     fi: '/kiitos/',

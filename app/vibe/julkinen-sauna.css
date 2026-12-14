@@ -521,6 +521,20 @@
   line-height: 1.75;
 }
 
+.vibe-julkinen-sauna-gift-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 22px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--julkinen-amber);
+  color: var(--julkinen-amber);
+  font-family: var(--vibe-font-display), sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 .vibe-julkinen-sauna-purchase {
   display: flex;
   padding: clamp(12px, 2vw, 24px);

@@ -17,6 +17,7 @@ const pages: Array<{ slug: PublicPage; changeFrequency: ChangeFrequency; priorit
   { slug: 'sijainti', changeFrequency: 'monthly', priority: 0.7 },
   { slug: 'ukk', changeFrequency: 'monthly', priority: 0.6 },
   { slug: 'galleria', changeFrequency: 'monthly', priority: 0.6 },
+  { slug: 'lahjakortit', changeFrequency: 'monthly', priority: 0.7 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

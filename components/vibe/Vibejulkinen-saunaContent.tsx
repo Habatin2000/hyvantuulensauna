@@ -27,6 +27,7 @@ const copyByLocale = {
     earlyBird: 'Sarjakortit',
     passTitle: 'Lisää syitä palata lauteille.',
     passText: 'Valitse viisi tai kymmenen käyntiä ja tee saunomisesta tapa.',
+    giftCardCta: 'Anna sauna lahjaksi — tutustu lahjakortteihin',
     firstVisit: 'Ensimmäinen kertasi',
     finalEyebrow: 'Saunat on kuumana',
     finalTitle: 'Nähdään löylyissä.',
@@ -81,6 +82,7 @@ const copyByLocale = {
     earlyBird: 'Punch cards',
     passTitle: 'More reasons to return.',
     passText: 'Choose five or ten visits and make sauna a regular habit.',
+    giftCardCta: 'Give the gift of sauna — explore gift cards',
     firstVisit: 'Your first visit',
     finalEyebrow: 'The saunas are hot',
     finalTitle: 'See you at the löyly.',
@@ -135,6 +137,7 @@ const copyByLocale = {
     earlyBird: 'Bonos de sauna',
     passTitle: 'Más motivos para volver.',
     passText: 'Elige cinco o diez visitas y convierte la sauna en un hábito.',
+    giftCardCta: 'Regala una experiencia de sauna — descubre las tarjetas regalo',
     firstVisit: 'Tu primera visita',
     finalEyebrow: 'Las saunas están calientes',
     finalTitle: 'Nos vemos en la sauna.',
@@ -189,6 +192,7 @@ const copyByLocale = {
     earlyBird: 'Cartes multi-entrées',
     passTitle: 'Encore plus de raisons de revenir.',
     passText: 'Choisissez cinq ou dix visites et faites du sauna une habitude.',
+    giftCardCta: 'Offrez une expérience de sauna — découvrez les cartes cadeaux',
     firstVisit: 'Votre première visite',
     finalEyebrow: 'Les saunas sont chauds',
     finalTitle: 'À bientôt au sauna.',
@@ -243,6 +247,7 @@ const copyByLocale = {
     earlyBird: 'Mehrfachkarten',
     passTitle: 'Mehr Gründe, wiederzukommen.',
     passText: 'Wähle fünf oder zehn Besuche und mach die Sauna zu deiner Gewohnheit.',
+    giftCardCta: 'Verschenke ein Saunaerlebnis — entdecke die Geschenkkarten',
     firstVisit: 'Dein erster Besuch',
     finalEyebrow: 'Die Saunen sind heiß',
     finalTitle: 'Bis bald in der Sauna.',
@@ -312,7 +317,7 @@ export default function VibeJulkinenSaunaContent({ data, locale }: { data: VibeP
               {copy.explore}<ArrowDown size={17} aria-hidden="true" />
             </Link>
           </div>
-          <p className="vibe-julkinen-sauna-location">{copy.heroLocation}</p>
+          <Link className="vibe-julkinen-sauna-location" href={getVibeRoute('sijainti', locale)}>{copy.heroLocation}</Link>
         </div>
 
         <div className="vibe-julkinen-sauna-hero-visual">
@@ -390,6 +395,9 @@ export default function VibeJulkinenSaunaContent({ data, locale }: { data: VibeP
               <p>{copy.earlyBird}</p>
               <h3>{copy.passTitle}</h3>
               <span>{copy.passText}</span>
+              <Link className="vibe-julkinen-sauna-gift-link" href={getVibeRoute('lahjakortit', locale)}>
+                {copy.giftCardCta}<ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
             </div>
             <div className="vibe-julkinen-sauna-purchase">
               <SubscriptionPurchase locale={locale} />
