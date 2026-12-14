@@ -144,6 +144,19 @@ export async function POST(request: NextRequest) {
     if (typeof attribution?.value === 'number') metaData.anvalue = attribution.value;
     if (attribution?.itemName) metaData.anitem = String(attribution.itemName);
 
+    const purchaseDate = new Intl.DateTimeFormat('fi-FI', {
+      timeZone: TIME_ZONE,
+      day: 'numeric',
+      month: 'numeric',
+      year: 'numeric',
+    }).format(new Date(startTime));
+    const purchaseTime = new Intl.DateTimeFormat('fi-FI', {
+      timeZone: TIME_ZONE,
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date(startTime));
+    const ticketCountLabel = `${totalSpots} ${totalSpots === 1 ? 'lippu' : 'lippua'}`;
+
     const result = await booklaClientBooking({
       baseUrl: BOOKLA_BASE_URL,
       accessToken: auth.accessToken,
@@ -155,6 +168,7 @@ export async function POST(request: NextRequest) {
       spots: totalSpots,
       tickets: ticketsMap,
       metaData: Object.keys(metaData).length > 0 ? metaData : undefined,
+      customPurchaseDescription: `Hyvän Tuulen Sauna — Yleinen saunavuoro ${purchaseDate} klo ${purchaseTime}, ${ticketCountLabel} (2 h)`,
       code: subscriptionCode,
     });
 

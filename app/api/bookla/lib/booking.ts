@@ -25,6 +25,7 @@ export interface BooklaClientBookingParams {
   spots?: number;
   tickets?: Record<string, number>;
   metaData?: Record<string, unknown>;
+  customPurchaseDescription?: string;
   code?: string; // subscription code — only for public sauna
 }
 
@@ -189,6 +190,7 @@ export async function booklaClientBooking(
     spots?: number;
     tickets?: Record<string, number>;
     metaData?: Record<string, unknown>;
+    customPurchaseDescription?: string;
     code?: string;
   } = {
     companyID: params.companyId,
@@ -206,6 +208,9 @@ export async function booklaClientBooking(
   }
   if (params.metaData) {
     body.metaData = params.metaData;
+  }
+  if (params.customPurchaseDescription) {
+    body.customPurchaseDescription = params.customPurchaseDescription;
   }
   if (params.code) {
     body.code = params.code;

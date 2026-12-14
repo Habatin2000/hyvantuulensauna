@@ -5,6 +5,10 @@ const BOOKLA_BASE_URL = process.env.BOOKLA_BASE_URL || 'https://eu.bookla.com/ap
 const COMPANY_ID = process.env.BOOKLA_COMPANY_ID;
 const API_KEY = process.env.BOOKLA_API_KEY;
 const SUMMER_SERVICE_ID = '3ea1445e-c830-4604-a294-3dbe124446a5';
+const RESOURCE_NAMES: Record<string, string> = {
+  '3dd71bee-f303-463e-ad78-e05b4faa2234': 'Aalto',
+  '3bffeff6-4ef4-4865-a99b-370b956e355e': 'Virta',
+};
 
 interface SummerBookingRequest {
   startTime: string;
@@ -86,6 +90,7 @@ export async function POST(request: NextRequest) {
       duration,
       spots: spots || 1,
       metaData: client.phone ? { phone: client.phone } : undefined,
+      customPurchaseDescription: `Hyvän Tuulen Sauna — Saunalauttaristeily${RESOURCE_NAMES[resourceId] ? ` ${RESOURCE_NAMES[resourceId]}` : ''} (${durationHours} h)`,
     });
 
     if (!result.ok) {

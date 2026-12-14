@@ -4,6 +4,22 @@ import { authenticateClient, booklaClientBooking } from '../../lib/booking';
 const BOOKLA_BASE_URL = process.env.BOOKLA_BASE_URL || 'https://eu.bookla.com/api/v1';
 const COMPANY_ID = process.env.BOOKLA_COMPANY_ID;
 const API_KEY = process.env.BOOKLA_API_KEY;
+const WINTER_SERVICE_ID = '8ecd1d49-ae5b-4c56-a62d-2cffb2314143';
+const MINI_CRUISE_SERVICE_ID = '533f08d0-c5ab-4358-a300-6d87295a2a26';
+const RESOURCE_NAMES: Record<string, string> = {
+  '3dd71bee-f303-463e-ad78-e05b4faa2234': 'Aalto',
+  '3bffeff6-4ef4-4865-a99b-370b956e355e': 'Virta',
+};
+
+function formatDuration(duration: string): string {
+  const match = duration.match(/PT(?:(\d+)H)?(?:(\d+)M)?/);
+  const hours = Number(match?.[1] ?? 0);
+  const minutes = Number(match?.[2] ?? 0);
+  if (hours && minutes === 30) return `${hours},5 h`;
+  if (hours && minutes) return `${hours} h ${minutes} min`;
+  if (hours) return `${hours} h`;
+  return `${minutes} min`;
+}
 
 export async function POST(request: NextRequest) {
   if (!COMPANY_ID || !API_KEY) {
@@ -47,6 +63,14 @@ export async function POST(request: NextRequest) {
     if (typeof attribution?.value === 'number') metaData.anvalue = attribution.value;
     if (attribution?.itemName) metaData.anitem = String(attribution.itemName);
 
+    const bookingDuration = duration || 'PT1H30M';
+    const resourceName = RESOURCE_NAMES[resourceId];
+    const productName = serviceId === WINTER_SERVICE_ID
+      ? 'Yksityisvuoro'
+      : serviceId === MINI_CRUISE_SERVICE_ID
+        ? 'Miniristeily'
+        : 'Saunavuoro';
+
     const result = await booklaClientBooking({
       baseUrl: BOOKLA_BASE_URL,
       accessToken: auth.accessToken,
@@ -54,9 +78,10 @@ export async function POST(request: NextRequest) {
       serviceId: serviceId,
       resourceId: resourceId,
       startTime,
-      duration: duration || 'PT1H30M',
+      duration: bookingDuration,
       spots: spots || 1,
       metaData: Object.keys(metaData).length > 0 ? metaData : undefined,
+      customPurchaseDescription: `Hyvän Tuulen Sauna — ${productName}${resourceName ? ` ${resourceName}` : ''} (${formatDuration(bookingDuration)})`,
     });
 
     if (!result.ok) {
