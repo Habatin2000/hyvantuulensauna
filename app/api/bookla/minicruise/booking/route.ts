@@ -40,6 +40,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const giftCardCode = typeof body.giftCardCode === 'string'
+      ? body.giftCardCode.trim().slice(0, 200)
+      : '';
+
     console.log('[MINICRUISE-BOOKING] Creating booking:', { serviceId, resourceId, startTime, duration: duration || 'PT1H30M', spots: spots || 1 });
 
     const auth = await authenticateClient({
@@ -82,10 +86,17 @@ export async function POST(request: NextRequest) {
       spots: spots || 1,
       metaData: Object.keys(metaData).length > 0 ? metaData : undefined,
       customPurchaseDescription: `Hyvän Tuulen Sauna — ${productName}${resourceName ? ` ${resourceName}` : ''} (${formatDuration(bookingDuration)})`,
+      code: giftCardCode || undefined,
     });
 
     if (!result.ok) {
       const status = result.status || 502;
+      if (status === 400 && giftCardCode) {
+        return NextResponse.json(
+          { error: 'Lahjakorttikoodia ei voitu käyttää tähän varaukseen.', code: 'GIFT_CARD_INVALID' },
+          { status: 400 }
+        );
+      }
       if (status === 409) {
         return NextResponse.json(
           { error: 'Tämä aika on jo varattu. Valitse toinen aika.', code: 'SLOT_UNAVAILABLE' },

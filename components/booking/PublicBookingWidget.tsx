@@ -179,6 +179,7 @@ export default function PublicBookingWidget({ showTitle = true, locale = 'fi' }:
     phone: '',
   });
   const [marketingConsent, setMarketingConsent] = useState(false);
+  const [giftCardCode, setGiftCardCode] = useState('');
   const [membership, setMembership] = useState<MembershipInfo | null>(null);
   const [bookingSuccess, setBookingSuccess] = useState(false);
   const [paymentURL, setPaymentURL] = useState<string | null>(null);
@@ -265,7 +266,8 @@ export default function PublicBookingWidget({ showTitle = true, locale = 'fi' }:
       startTime: selectedSlot.startTime,
       tickets: tickets.map(t => ({ ticketID: t.ticketID, quantity: t.quantity })),
       client: customerInfo,
-      useMembership: membership?.useMembership === true,
+      useMembership: membership?.useMembership === true && !giftCardCode.trim(),
+      giftCardCode: giftCardCode.trim(),
       resourceId: selectedSlot.resourceId,
       marketingConsent,
       attribution: {
@@ -483,6 +485,8 @@ export default function PublicBookingWidget({ showTitle = true, locale = 'fi' }:
                 locale={locale}
                 marketingConsent={marketingConsent}
                 onMarketingConsentChange={setMarketingConsent}
+                giftCardCode={giftCardCode}
+                onGiftCardCodeChange={setGiftCardCode}
                 onNext={() => {
                   trackAddPaymentInfo({ content_name: 'Julkinen saunavuoro' });
                   setStep(4);

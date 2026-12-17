@@ -46,6 +46,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const giftCardCode = typeof body.giftCardCode === 'string'
+      ? body.giftCardCode.trim().slice(0, 200)
+      : '';
+
     // Log time info for debugging
     const { dow, hour, localDate } = getHelsinkiDate(startTime);
     console.log('[BOOKING] Selected slot:', { dow, hour, localDate });
@@ -70,7 +74,7 @@ export async function POST(request: NextRequest) {
     // Never trust the client: verify the contract is active and has remaining
     // uses, and fall back to a normal paid booking when lookup fails.
     let subscriptionCode: string | undefined;
-    if (useMembership === true) {
+    if (useMembership === true && !giftCardCode) {
       try {
         const membership = await findActiveMembership(client.email);
         if (membership?.canUseSubscription && membership.code) {
@@ -169,11 +173,17 @@ export async function POST(request: NextRequest) {
       tickets: ticketsMap,
       metaData: Object.keys(metaData).length > 0 ? metaData : undefined,
       customPurchaseDescription: `Hyvän Tuulen Sauna — Yleinen saunavuoro ${purchaseDate} klo ${purchaseTime}, ${ticketCountLabel} (2 h)`,
-      code: subscriptionCode,
+      code: subscriptionCode || giftCardCode || undefined,
     });
 
     if (!result.ok) {
       const status = result.status || 502;
+      if (status === 400 && giftCardCode) {
+        return NextResponse.json(
+          { error: 'Lahjakorttikoodia ei voitu käyttää tähän varaukseen.', code: 'GIFT_CARD_INVALID' },
+          { status: 400 }
+        );
+      }
       if (status === 409) {
         return NextResponse.json(
           { error: 'Tämä aika on jo varattu. Valitse toinen aika.', code: 'SLOT_UNAVAILABLE' },

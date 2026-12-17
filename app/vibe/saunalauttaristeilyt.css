@@ -45,7 +45,7 @@
 .vibe-saunalauttaristeilyt-page .cruise-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  min-height: calc(100svh - var(--vibe-header-height));
+  min-height: clamp(360px, 40svh, 480px);
   background: var(--cruise-ink);
   color: var(--cruise-white);
 }
@@ -55,30 +55,30 @@
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: 96px clamp(40px, 5vw, 88px) 96px max(var(--vibe-gutter), calc((100vw - var(--vibe-width)) / 2 + var(--vibe-gutter)));
+  padding: 40px clamp(32px, 4vw, 64px) 36px max(var(--vibe-gutter), calc((100vw - var(--vibe-width)) / 2 + var(--vibe-gutter)));
 }
 
 .vibe-saunalauttaristeilyt-page .cruise-hero h1 {
-  max-width: 720px;
+  max-width: 660px;
   color: var(--cruise-white);
-  font-size: clamp(3.4rem, 5.8vw, 6.1rem);
+  font-size: clamp(2.5rem, 4vw, 4.4rem);
   line-height: 1.02;
 }
 
 .vibe-saunalauttaristeilyt-page .cruise-hero-text {
-  max-width: 570px;
-  margin-top: 32px;
+  max-width: 550px;
+  margin-top: 20px;
   color: rgb(255 255 255 / 82%);
-  font-size: clamp(1rem, 1.25vw, 1.16rem);
-  line-height: 1.75;
+  font-size: clamp(0.95rem, 1vw, 1.02rem);
+  line-height: 1.6;
 }
 
 .vibe-saunalauttaristeilyt-page .cruise-hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 28px;
-  margin-top: 40px;
+  gap: 20px;
+  margin-top: 24px;
 }
 
 .vibe-saunalauttaristeilyt-page .cruise-button {
@@ -86,8 +86,8 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 52px;
-  padding: 14px 22px;
+  min-height: 46px;
+  padding: 11px 20px;
   background: var(--cruise-sand);
   color: var(--cruise-ink);
   font-family: var(--vibe-font-display), sans-serif;
@@ -120,7 +120,7 @@
 }
 
 .vibe-saunalauttaristeilyt-page .cruise-hero-location {
-  margin-top: 48px;
+  margin-top: 24px;
   color: rgb(255 255 255 / 62%);
   font-size: 0.66rem;
   font-weight: 600;
@@ -131,8 +131,8 @@
 
 .vibe-saunalauttaristeilyt-page .cruise-hero-visual {
   position: relative;
-  min-height: 700px;
-  margin: 52px var(--vibe-gutter) 52px 0;
+  min-height: clamp(280px, 32svh, 360px);
+  margin: 24px var(--vibe-gutter) 24px 0;
 }
 
 .vibe-saunalauttaristeilyt-page .cruise-hero-image {
@@ -140,7 +140,7 @@
   inset: 0;
   overflow: hidden;
   background: var(--cruise-ink-soft);
-  border-radius: 280px 280px 12px 12px;
+  border-radius: 190px 190px 10px 10px;
 }
 
 .vibe-saunalauttaristeilyt-page .cruise-hero-image::after {
@@ -175,13 +175,13 @@
 
 .vibe-saunalauttaristeilyt-page .cruise-hero-price {
   position: absolute;
-  bottom: 46px;
-  left: -54px;
+  bottom: 24px;
+  left: -32px;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  width: min(330px, 82%);
-  padding: 25px 28px;
+  width: min(290px, 82%);
+  padding: 18px 22px;
   background: var(--cruise-paper);
   color: var(--cruise-ink);
   border-left: 4px solid var(--cruise-ember);
@@ -653,11 +653,11 @@
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-visual {
-    min-height: 650px;
+    min-height: clamp(260px, 32svh, 330px);
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-image {
-    border-radius: 220px 220px 10px 10px;
+    border-radius: 160px 160px 10px 10px;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-boat-aalto,
@@ -732,35 +732,36 @@
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-copy {
-    padding: 74px var(--vibe-gutter) 58px;
+    padding: 42px var(--vibe-gutter) 32px;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero h1 {
-    font-size: clamp(3rem, 12vw, 4.8rem);
+    font-size: clamp(2.35rem, 9vw, 3.2rem);
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-text {
-    margin-top: 26px;
+    margin-top: 18px;
+    font-size: 0.95rem;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-actions {
     align-items: flex-start;
     flex-direction: column;
-    gap: 16px;
-    margin-top: 32px;
+    gap: 14px;
+    margin-top: 22px;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-location {
-    margin-top: 34px;
+    margin-top: 20px;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-visual {
-    min-height: 590px;
+    min-height: 250px;
     margin: 0;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-image {
-    border-radius: 190px 190px 0 0;
+    border-radius: 110px 110px 0 0;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-aside {
@@ -769,11 +770,11 @@
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-price {
-    bottom: 28px;
+    bottom: 16px;
     left: var(--vibe-gutter);
     width: calc(100% - var(--vibe-gutter) * 2);
     max-width: 360px;
-    padding: 21px 23px;
+    padding: 14px 18px;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-boats {
@@ -904,11 +905,11 @@
 
 @media (max-width: 420px) {
   .vibe-saunalauttaristeilyt-page .cruise-hero h1 {
-    font-size: 2.85rem;
+    font-size: 2.35rem;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-hero-visual {
-    min-height: 530px;
+    min-height: 220px;
   }
 
   .vibe-saunalauttaristeilyt-page .cruise-boat-photo,

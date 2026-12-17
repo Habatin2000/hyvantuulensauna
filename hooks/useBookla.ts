@@ -130,6 +130,7 @@ export function useBooking() {
     // The server resolves the subscription code from the client email —
     // the code is never sent from or to the browser.
     useMembership?: boolean;
+    giftCardCode?: string;
     resourceId?: string;
     marketingConsent?: boolean;
     attribution?: { gclid?: string; gaClientId?: string; gaSessionId?: string; itemName?: string; value?: number };
@@ -146,7 +147,7 @@ export function useBooking() {
       const data = await res.json();
       
       if (!res.ok) {
-        throw new Error(data.error || 'Booking failed');
+        throw new Error(data.code || data.error || 'Booking failed');
       }
       
       return { 

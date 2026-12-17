@@ -180,6 +180,7 @@ export default function VibePageContent({ locale }: { locale: Locale }) {
   const ui = pageCopy[locale];
   const bookingHref = getVibeBookingRoute('avanto', locale);
   const publicBookingHref = getVibeBookingRoute('julkinen-sauna', locale);
+  const locationHref = getVibeRoute('sijainti', locale);
 
   return (
     <main id="main-content">
@@ -227,8 +228,8 @@ export default function VibePageContent({ locale }: { locale: Locale }) {
               <div className="vibe-experience-meta">
                 <span className="vibe-card-number">{item.number}</span>
                 <div>
-                  <p className="vibe-card-label">{item.label}</p>
-                  <h3>{item.title}</h3>
+                  <p className="vibe-card-tagline">{item.title}</p>
+                  <h3 className="vibe-card-title">{item.label}</h3>
                   <p className="vibe-card-text">{item.text}</p>
                   <span className="vibe-card-link">{item.cta}<ArrowRight size={17} aria-hidden="true" /></span>
                 </div>
@@ -259,6 +260,11 @@ export default function VibePageContent({ locale }: { locale: Locale }) {
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
+                  {'linkLabel' in step && (
+                    <Link className="vibe-journey-link" href={locationHref}>
+                      {step.linkLabel}<ArrowUpRight size={18} aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               </li>
             ))}

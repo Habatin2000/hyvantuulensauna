@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Locale } from './content';
-import type { VibePageData } from './pages';
+import { getVibePage, type VibePageData } from './pages';
 import { getVibeBookingRoute, getVibeRoute } from './routes';
 import VibeBookingFrame from './VibeBookingFrame';
 import VibeFaq from './VibeFaq';
@@ -20,6 +20,19 @@ const copyByLocale = {
     heroNote: 'Yksin, kaksin tai kaveriporukalla',
     heroLocation: 'Puotila · Helsinki · Meren äärellä',
     explore: 'Katso, mitä vuoroon kuuluu',
+    includedTitle: 'Vuoroon kuuluu',
+    includedItems: [
+      'Saunamestari paikan päällä opastamassa',
+      'Kaksi avantoa',
+      'Kaksi saunaa — toinen kuumempi ja toinen miedompi',
+      'Miesten ja naisten pukkarit',
+      'WC-tilat',
+      'Huuhteluvedet saunan jälkeen',
+    ],
+    toiletNote: 'HUOM! Erillisessä rakennuksessa.',
+    arrivalCta: 'Katso saapumisohjeet',
+    includedFootnote: 'A-rappu: myös ensimmäisessä kerroksessa on WC.',
+    locationGuideCta: 'Katso sijainti ja saapumisohjeet',
     session: 'yksi vuoro',
     photoCaption: 'Kuumat kiukaat, kaksi tuntia ilman hoppua',
     pricing: 'Selkeä hinnoittelu',
@@ -75,6 +88,19 @@ const copyByLocale = {
     heroNote: 'Alone, together or with friends',
     heroLocation: 'Puotila · Helsinki · By the sea',
     explore: 'See what is included',
+    includedTitle: 'Included in your session',
+    includedItems: [
+      'A sauna host on site to guide you',
+      'Two ice holes',
+      'Two saunas — one hotter and one milder',
+      'Men’s and women’s changing rooms',
+      'Toilet facilities',
+      'Rinsing water after the sauna',
+    ],
+    toiletNote: 'NOTE! In a separate building.',
+    arrivalCta: 'See arrival instructions',
+    includedFootnote: 'Stairwell A: a toilet is also available on the ground floor.',
+    locationGuideCta: 'View location and directions',
     session: 'per session',
     photoCaption: 'Hot stoves, two hours without rushing',
     pricing: 'Simple pricing',
@@ -130,6 +156,19 @@ const copyByLocale = {
     heroNote: 'Solo, en pareja o con amigos',
     heroLocation: 'Puotila · Helsinki · Junto al mar',
     explore: 'Descubre qué incluye la sesión',
+    includedTitle: 'Incluido en la sesión',
+    includedItems: [
+      'Un encargado de sauna en el lugar para orientarte',
+      'Dos agujeros en el hielo',
+      'Dos saunas: una más caliente y otra más suave',
+      'Vestuarios para hombres y mujeres',
+      'Aseos',
+      'Agua para aclararse después de la sauna',
+    ],
+    toiletNote: 'NOTA: Están en un edificio independiente.',
+    arrivalCta: 'Consulta las indicaciones de llegada',
+    includedFootnote: 'Escalera A: también hay un aseo en la planta baja.',
+    locationGuideCta: 'Ver ubicación y cómo llegar',
     session: 'por sesión',
     photoCaption: 'Estufas calientes y dos horas sin prisas',
     pricing: 'Precios claros',
@@ -185,6 +224,19 @@ const copyByLocale = {
     heroNote: 'Seul, à deux ou entre amis',
     heroLocation: 'Puotila · Helsinki · Au bord de la mer',
     explore: 'Découvrir ce que comprend la séance',
+    includedTitle: 'Inclus dans la séance',
+    includedItems: [
+      'Un maître de sauna sur place pour vous guider',
+      'Deux trous dans la glace',
+      'Deux saunas — l’un plus chaud et l’autre plus doux',
+      'Vestiaires pour hommes et femmes',
+      'Toilettes',
+      'Eau de rinçage après le sauna',
+    ],
+    toiletNote: 'ATTENTION ! Dans un bâtiment séparé.',
+    arrivalCta: 'Voir les instructions d’arrivée',
+    includedFootnote: 'Cage d’escalier A : des toilettes sont également disponibles au rez-de-chaussée.',
+    locationGuideCta: 'Voir l’adresse et l’itinéraire',
     session: 'par séance',
     photoCaption: 'Poêles bien chauds, deux heures sans se presser',
     pricing: 'Tarifs simples',
@@ -240,6 +292,19 @@ const copyByLocale = {
     heroNote: 'Allein, zu zweit oder mit Freunden',
     heroLocation: 'Puotila · Helsinki · Am Meer',
     explore: 'Entdecke, was im Termin enthalten ist',
+    includedTitle: 'In deiner Session enthalten',
+    includedItems: [
+      'Ein Saunameister vor Ort gibt dir Anleitung',
+      'Zwei Eislöcher',
+      'Zwei Saunen — eine heißer und eine milder',
+      'Umkleiden für Männer und Frauen',
+      'WC-Anlagen',
+      'Spülwasser nach der Sauna',
+    ],
+    toiletNote: 'HINWEIS! In einem separaten Gebäude.',
+    arrivalCta: 'Anfahrtsbeschreibung ansehen',
+    includedFootnote: 'Treppenhaus A: Im Erdgeschoss gibt es ebenfalls ein WC.',
+    locationGuideCta: 'Standort und Anfahrt ansehen',
     session: 'pro Session',
     photoCaption: 'Heiße Öfen, zwei Stunden ohne Eile',
     pricing: 'Einfache Preise',
@@ -299,6 +364,8 @@ export default function VibeJulkinenSaunaContent({ data, locale }: { data: VibeP
   const bookingHref = '#varaus';
   const privateSessionHref = getVibeBookingRoute('avanto', locale);
   const homeHref = getVibeRoute('home', locale);
+  const locationHref = getVibeRoute('sijainti', locale);
+  const locationPage = getVibePage('sijainti', locale);
 
   return (
     <main id="main-content" className="vibe-julkinen-sauna-page">
@@ -317,7 +384,7 @@ export default function VibeJulkinenSaunaContent({ data, locale }: { data: VibeP
               {copy.explore}<ArrowDown size={17} aria-hidden="true" />
             </Link>
           </div>
-          <Link className="vibe-julkinen-sauna-location" href={getVibeRoute('sijainti', locale)}>{copy.heroLocation}</Link>
+          <Link className="vibe-julkinen-sauna-location" href={locationHref}>{copy.heroLocation}</Link>
         </div>
 
         <div className="vibe-julkinen-sauna-hero-visual">
@@ -368,8 +435,6 @@ export default function VibeJulkinenSaunaContent({ data, locale }: { data: VibeP
         />
       </section>
 
-      <VibeBookingFrame kind="public" locale={locale} />
-
       <section className="vibe-julkinen-sauna-pricing" aria-labelledby="vibe-julkinen-sauna-pricing-title">
         <div className="vibe-julkinen-sauna-pricing-inner">
           <div className="vibe-julkinen-sauna-pricing-heading">
@@ -390,21 +455,51 @@ export default function VibeJulkinenSaunaContent({ data, locale }: { data: VibeP
             ))}
           </dl>
 
-          <div id="sarjakortit" className="vibe-julkinen-sauna-passes">
-            <div className="vibe-julkinen-sauna-passes-intro">
-              <p>{copy.earlyBird}</p>
-              <h3>{copy.passTitle}</h3>
-              <span>{copy.passText}</span>
-              <Link className="vibe-julkinen-sauna-gift-link" href={getVibeRoute('lahjakortit', locale)}>
-                {copy.giftCardCta}<ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="vibe-julkinen-sauna-purchase">
-              <SubscriptionPurchase locale={locale} />
-            </div>
-          </div>
-
           {data.priceNote && <p className="vibe-julkinen-sauna-price-note">{data.priceNote}</p>}
+        </div>
+      </section>
+
+      <VibeBookingFrame kind="public" locale={locale} />
+
+      <section id="sisalto" className="vibe-julkinen-sauna-included vibe-julkinen-sauna-included--session" aria-labelledby="vibe-julkinen-sauna-included-title">
+        <div className="vibe-julkinen-sauna-section-heading">
+          <h2 id="vibe-julkinen-sauna-included-title">{copy.includedTitle}</h2>
+        </div>
+        <ol className="vibe-julkinen-sauna-included-list">
+          {copy.includedItems.map((item, index) => (
+            <li key={item}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{item}</h3>
+                {index === 4 && (
+                  <p className="vibe-julkinen-sauna-toilet-note">
+                    <strong>{copy.toiletNote}</strong>
+                    <Link className="vibe-julkinen-sauna-arrival-link" href={locationHref}>
+                      {copy.arrivalCta}<ArrowUpRight size={16} aria-hidden="true" />
+                    </Link>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="vibe-julkinen-sauna-included-footnote">{copy.includedFootnote}</p>
+      </section>
+
+      <section className="vibe-inner-hero vibe-julkinen-sauna-location-guide" aria-labelledby="vibe-julkinen-sauna-location-guide-title">
+        <VibeHeroBackdrop />
+        <div className="vibe-inner-hero-copy">
+          <p className="vibe-eyebrow">{locationPage.eyebrow}</p>
+          <h2 id="vibe-julkinen-sauna-location-guide-title">{locationPage.heroTitle}</h2>
+          <p>{locationPage.heroText}</p>
+          <div className="vibe-inner-hero-actions">
+            <Link className="vibe-button" href={locationHref}>
+              {copy.locationGuideCta}<ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <div className="vibe-inner-hero-image vibe-inner-hero-image--map">
+          <Image src={locationPage.image} alt={locationPage.imageAlt} fill sizes="(max-width: 760px) 100vw, 45vw" />
         </div>
       </section>
 
@@ -435,6 +530,21 @@ export default function VibeJulkinenSaunaContent({ data, locale }: { data: VibeP
         </div>
       </section>
 
+      <section className="vibe-julkinen-sauna-passes-section" aria-label={copy.earlyBird}>
+        <div id="sarjakortit" className="vibe-julkinen-sauna-passes">
+          <div className="vibe-julkinen-sauna-passes-intro">
+            <p>{copy.earlyBird}</p>
+            <h3>{copy.passTitle}</h3>
+            <span>{copy.passText}</span>
+            <Link className="vibe-julkinen-sauna-gift-link" href={getVibeRoute('lahjakortit', locale)}>
+              {copy.giftCardCta}<ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="vibe-julkinen-sauna-purchase">
+            <SubscriptionPurchase locale={locale} />
+          </div>
+        </div>
+      </section>
 
       <section className="vibe-faq-section" aria-labelledby="vibe-julkinen-sauna-faq-title">
         <div className="vibe-faq-heading">

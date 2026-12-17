@@ -18,6 +18,7 @@ import {
   CreditCard,
 } from 'lucide-react';
 import SummerCalendar from './SummerCalendar';
+import GiftCardCodeInput, { getGiftCardErrorMessage } from './GiftCardCodeInput';
 import BoatSelector, { BoatOption } from './BoatSelector';
 import SlotList, { TimeSlot } from './SlotList';
 import { trackBookingStarted, trackBookingCompleted, trackAdsPurchase } from '@/lib/analytics';
@@ -417,6 +418,7 @@ export default function SummerBookingShell({ showTitle = true, onClose, locale =
     phone: '',
   });
   const [marketingConsent, setMarketingConsent] = useState(false);
+  const [giftCardCode, setGiftCardCode] = useState('');
 
   // Pre-select boat when opening from a specific boat card CTA
   useEffect(() => {
@@ -619,6 +621,7 @@ export default function SummerBookingShell({ showTitle = true, onClose, locale =
           },
           spots: 1,
           marketingConsent,
+          giftCardCode: giftCardCode.trim(),
           attribution: {
             ...getAttribution(),
             itemName: `Saunalauttaristeily – ${getBoats(locale).find((b) => b.id === selectedBoatId)?.name ?? selectedBoatId}`,
@@ -629,7 +632,7 @@ export default function SummerBookingShell({ showTitle = true, onClose, locale =
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || t.errorBookingFailed);
+        throw new Error(data.code === 'GIFT_CARD_INVALID' ? getGiftCardErrorMessage(locale) : (data.error || t.errorBookingFailed));
       }
 
       setBookingResult(data);
@@ -981,6 +984,13 @@ export default function SummerBookingShell({ showTitle = true, onClose, locale =
                       />
                     </div>
                   </div>
+
+                  <GiftCardCodeInput
+                    id="summer-gift-card-code"
+                    value={giftCardCode}
+                    onChange={setGiftCardCode}
+                    locale={locale}
+                  />
 
                   <label className="flex cursor-pointer items-start gap-2.5">
                     <input

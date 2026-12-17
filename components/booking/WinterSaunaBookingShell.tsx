@@ -13,6 +13,7 @@ import {
   Phone,
 } from 'lucide-react';
 import SummerCalendar from './SummerCalendar';
+import GiftCardCodeInput, { getGiftCardErrorMessage } from './GiftCardCodeInput';
 import type { Locale } from '@/content/pages';
 import { trackBookingStarted, trackBookingCompleted, trackAdsPurchase } from '@/lib/analytics';
 import { getAttribution } from '@/lib/attribution';
@@ -360,6 +361,7 @@ export default function WinterSaunaBookingShell({
     phone: '',
   });
   const [marketingConsent, setMarketingConsent] = useState(false);
+  const [giftCardCode, setGiftCardCode] = useState('');
 
   const [availableDates, setAvailableDates] = useState<string[]>([]);
   const [timeSlots, setTimeSlots] = useState<TimeSlot[]>([]);
@@ -487,6 +489,7 @@ export default function WinterSaunaBookingShell({
           },
           spots: 1,
           marketingConsent,
+          giftCardCode: giftCardCode.trim(),
           attribution: {
             ...getAttribution(),
             itemName: saunaName,
@@ -497,7 +500,7 @@ export default function WinterSaunaBookingShell({
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || t.errorBookingFailed);
+        throw new Error(data.code === 'GIFT_CARD_INVALID' ? getGiftCardErrorMessage(locale) : (data.error || t.errorBookingFailed));
       }
 
       setBookingResult(data);
@@ -845,6 +848,12 @@ export default function WinterSaunaBookingShell({
                 />
               </div>
             </div>
+            <GiftCardCodeInput
+              id="winter-gift-card-code"
+              value={giftCardCode}
+              onChange={setGiftCardCode}
+              locale={locale}
+            />
             <label className="flex cursor-pointer items-start gap-2.5 md:col-span-2">
               <input
                 id="winter-marketing-consent"

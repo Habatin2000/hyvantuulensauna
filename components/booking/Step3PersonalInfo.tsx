@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { User, Mail, Phone, ChevronLeft, ChevronRight, Check, X, Loader2 } from 'lucide-react';
+import GiftCardCodeInput from './GiftCardCodeInput';
 
 type BookingLocale = 'fi' | 'en' | 'es' | 'fr' | 'de';
 
@@ -35,6 +36,8 @@ interface Step3PersonalInfoProps {
   locale?: BookingLocale;
   marketingConsent?: boolean;
   onMarketingConsentChange?: (value: boolean) => void;
+  giftCardCode?: string;
+  onGiftCardCodeChange?: (value: string) => void;
 }
 
 const DATE_LOCALES: Record<BookingLocale, string> = {
@@ -187,6 +190,8 @@ export default function Step3PersonalInfo({
   locale = 'fi',
   marketingConsent = false,
   onMarketingConsentChange,
+  giftCardCode = '',
+  onGiftCardCodeChange,
 }: Step3PersonalInfoProps) {
   const t = texts[locale];
   const formatValidUntil = (date: string) => {
@@ -369,7 +374,7 @@ export default function Step3PersonalInfo({
                   ) : (
                     <p className="text-sm text-green-600">{t.memberPrice}</p>
                   )}
-                  <p className="mt-1 text-sm text-green-600">{t.membershipCharged}</p>
+                  {!giftCardCode.trim() && <p className="mt-1 text-sm text-green-600">{t.membershipCharged}</p>}
                   {membership.expiresAt && (
                     <p className="mt-1 text-sm text-green-600">{formatValidUntil(membership.expiresAt)}</p>
                   )}
@@ -401,6 +406,13 @@ export default function Step3PersonalInfo({
             />
           </div>
         </div>
+        <GiftCardCodeInput
+          id="step3-gift-card-code"
+          value={giftCardCode}
+          onChange={(value) => onGiftCardCodeChange?.(value)}
+          locale={locale}
+          showMembershipHint
+        />
         <label className="flex cursor-pointer items-start gap-2.5 md:col-span-2">
           <input
             id="step3-marketing-consent"

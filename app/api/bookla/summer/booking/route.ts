@@ -21,6 +21,7 @@ interface SummerBookingRequest {
     phone?: string;
   };
   spots?: number;
+  giftCardCode?: string;
 }
 
 export async function POST(request: NextRequest) {
@@ -35,6 +36,7 @@ export async function POST(request: NextRequest) {
     const body: SummerBookingRequest = await request.json();
 
     const { startTime, duration, resourceId, client, spots } = body;
+    const giftCardCode = body.giftCardCode?.trim().slice(0, 200) ?? '';
 
     // Don't log the full body — it contains customer PII (name, email, phone).
     console.log('[SUMMER-BOOKING] Request:', { startTime, duration, resourceId, spots });
@@ -91,10 +93,17 @@ export async function POST(request: NextRequest) {
       spots: spots || 1,
       metaData: client.phone ? { phone: client.phone } : undefined,
       customPurchaseDescription: `Hyvän Tuulen Sauna — Saunalauttaristeily${RESOURCE_NAMES[resourceId] ? ` ${RESOURCE_NAMES[resourceId]}` : ''} (${durationHours} h)`,
+      code: giftCardCode || undefined,
     });
 
     if (!result.ok) {
       const status = result.status || 502;
+      if (status === 400 && giftCardCode) {
+        return NextResponse.json(
+          { error: 'Lahjakorttikoodia ei voitu käyttää tähän varaukseen.', code: 'GIFT_CARD_INVALID' },
+          { status: 400 }
+        );
+      }
       if (status === 409) {
         return NextResponse.json(
           { error: 'Tämä aika on jo varattu. Valitse toinen aika.', code: 'SLOT_UNAVAILABLE' },

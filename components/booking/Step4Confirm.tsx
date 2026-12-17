@@ -1,6 +1,7 @@
 'use client';
 
 import { Calendar, Clock, Ticket, User, CreditCard, AlertCircle, ChevronLeft, Loader2 } from 'lucide-react';
+import { getGiftCardErrorMessage } from './GiftCardCodeInput';
 
 type BookingLocale = 'fi' | 'en' | 'es' | 'fr' | 'de';
 
@@ -232,6 +233,8 @@ export default function Step4Confirm({
       case 'MEMBERSHIP_NOT_APPLIED':
       case 'Jäsenyyttä ei voitu käyttää tähän varaukseen juuri nyt. Varausta ei tehty — kokeile hetken kuluttua uudelleen tai ota yhteyttä info@hyvantuulensauna.fi.':
         return t.errors.membershipNotApplied;
+      case 'GIFT_CARD_INVALID':
+        return getGiftCardErrorMessage(locale);
       case 'Missing required fields: startTime, tickets, client.email, client.firstName, client.lastName':
       case 'At least one ticket required':
         return t.errors.invalidBooking;

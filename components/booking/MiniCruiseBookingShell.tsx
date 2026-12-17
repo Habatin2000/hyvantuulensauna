@@ -14,6 +14,7 @@ import {
   Ship
 } from 'lucide-react';
 import SummerCalendar from './SummerCalendar';
+import GiftCardCodeInput, { getGiftCardErrorMessage } from './GiftCardCodeInput';
 import { boats as boatContent } from '@/content/boats';
 import type { Locale } from '@/content/pages';
 import { trackBookingStarted, trackBookingCompleted, trackAdsPurchase } from '@/lib/analytics';
@@ -330,6 +331,7 @@ export default function MiniCruiseBookingShell({ onClose, locale = 'fi' }: MiniC
     phone: ''
   });
   const [marketingConsent, setMarketingConsent] = useState(false);
+  const [giftCardCode, setGiftCardCode] = useState('');
   
   // API states
   const [availableDates, setAvailableDates] = useState<string[]>([]);
@@ -526,6 +528,7 @@ export default function MiniCruiseBookingShell({ onClose, locale = 'fi' }: MiniC
             phone: customerInfo.phone
           },
           spots: 1,
+          giftCardCode: giftCardCode.trim(),
           attribution: {
             ...getAttribution(),
             itemName: 'Miniristeily (yksityinen 1,5 h)',
@@ -537,7 +540,7 @@ export default function MiniCruiseBookingShell({ onClose, locale = 'fi' }: MiniC
       const data = await res.json();
       
       if (!res.ok) {
-        throw new Error(data.error || t.errorBookingFailed);
+        throw new Error(data.code === 'GIFT_CARD_INVALID' ? getGiftCardErrorMessage(locale) : (data.error || t.errorBookingFailed));
       }
       
       setBookingResult(data);
@@ -919,6 +922,12 @@ export default function MiniCruiseBookingShell({ onClose, locale = 'fi' }: MiniC
                 />
               </div>
             </div>
+            <GiftCardCodeInput
+              id="mini-gift-card-code"
+              value={giftCardCode}
+              onChange={setGiftCardCode}
+              locale={locale}
+            />
             <label className="flex cursor-pointer items-start gap-2.5 md:col-span-2">
               <input
                 id="mini-marketing-consent"
